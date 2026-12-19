@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JPG Haul Co. | Residential &amp; Commercial Hauling</title>
 <meta name="description" content="JPG Haul Co.: residential and commercial hauling for homes, ranches, businesses and job sites. Dirt, gravel, rock and base delivery, concrete and debris haul-off, and ranch and lot cleanup. Owner-operated. Free quotes.">
-<meta name="claude:search" content="Website for JPG Haul Co., a residential and commercial hauling and heavy material company serving homes, ranches and businesses: material delivery, haul-off, debris removal, ranch and lot cleanup. Black and chrome colors, steel plate stencil logo, floating 3D logo card that follows the mouse, tilting cards, raised buttons, sections that rise in on scroll, quote form that emails the owner, and a chat helper bubble. A small-business landing page.">
+<meta name="claude:search" content="Website for JPG Haul Co., a residential and commercial hauling and heavy material company serving homes, ranches and businesses: material delivery, haul-off, debris removal, ranch and lot cleanup. Black and chrome colors, steel plate stencil logo, floating 3D logo card that follows the mouse, tilting cards, a three-step how-it-works section, raised buttons, sections that rise in on scroll, quote form that emails the owner, and a chat helper bubble. A small-business landing page.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="JPG Haul Co. | Heavy loads. Hauled right.">
 <meta property="og:description" content="Residential and commercial hauling for homes, ranches, businesses and job sites. Material delivery, haul-off, debris removal and lot cleanup. Free quotes.">
@@ -119,6 +119,13 @@ nav.menu a:hover{color:var(--k)}
 .rev blockquote{margin:12px 0 16px;font-size:17px}
 .rev cite{font-style:normal;color:var(--mu);font-weight:600;font-size:15px}
 
+/* steps */
+.steps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));counter-reset:s}
+.step{position:relative;background:linear-gradient(160deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-radius:14px;padding:30px 26px 28px}
+.step .num{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:12px;background:var(--m);color:var(--on);font:400 30px Anton,sans-serif;margin-bottom:18px;box-shadow:0 5px 0 var(--edge)}
+.step h3{font-size:30px;margin-bottom:8px}
+.step p{color:var(--mu);margin:0;font-size:16px}
+
 /* area */
 .area-grid{display:grid;gap:40px;align-items:center}
 .towns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
@@ -230,7 +237,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justif
   <div class="wrap">
     <a class="brand" href="#top" aria-label="JPG Haul Co. home"><svg aria-hidden="true" style="--b:var(--bg)"><use href="#logo"/></svg>JPG Haul Co.</a>
     <nav class="menu" aria-label="Main">
-      <a href="#services">Services</a><a href="#why">Why us</a><a href="#jobs">Jobs</a><a href="#reviews">Reviews</a><a href="#area">Area</a><a href="#quote">Contact</a>
+      <a href="#services">Services</a><a href="#why">Why us</a><a href="#how">How it works</a><a href="#area">Area</a><a href="#quote">Contact</a>
     </nav>
     <a class="btn" data-tel href="#quote" aria-label="Call JPG Haul Co."><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="hide-sm">(951) 662-0110</span><span class="show-sm">Call</span></a>
   </div>
@@ -294,29 +301,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justif
     </div>
   </section>
 
-  <section id="jobs">
+  <section id="how">
     <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">Jobs</p><h2>Recent loads</h2></div><p>Real photos of JPG's work go here.</p></div>
-      <div class="jobs">
-        <figure class="job"><div class="ph">Photo of JPG's job goes here</div><figcaption>Base rock delivery</figcaption></figure>
-        <figure class="job"><div class="ph">Photo of JPG's job goes here</div><figcaption>Concrete haul-off</figcaption></figure>
-        <figure class="job"><div class="ph">Photo of JPG's job goes here</div><figcaption>Ranch lot cleanup</figcaption></figure>
+      <div class="sec-head"><div><p class="eyebrow">How it works</p><h2>Three easy steps</h2></div><p>No runaround. Tell us the job, get a straight quote, and we show up.</p></div>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><h3>Call or text</h3><p>Tell us what you need hauled or delivered. A photo of the job helps.</p></div>
+        <div class="step"><span class="num">2</span><h3>Get a free quote</h3><p>You get a clear price for the material, the amount and the location.</p></div>
+        <div class="step"><span class="num">3</span><h3>We haul it</h3><p>We show up when promised, load or drop it, and leave the place clean.</p></div>
       </div>
+      <div class="ctas" style="margin-top:36px"><a class="btn" data-tel href="#quote"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call for a free quote</a><a class="btn2" data-sms href="#quote"><svg aria-hidden="true"><use href="#i-text"/></svg>Text us a photo</a></div>
     </div>
   </section>
 
-  <section class="why" id="reviews">
-    <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">Reviews</p><h2>What customers say</h2></div><p class="sample">Sample reviews for this preview. Real customer reviews go here.</p></div>
-      <div class="revs">
-        <figure class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>Showed up when he said he would and dropped the gravel exactly where we wanted it.</blockquote><cite>Customer Name, sample</cite></figure>
-        <figure class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>Hauled off an old concrete slab from our ranch in one day. Fair price and easy to deal with.</blockquote><cite>Customer Name, sample</cite></figure>
-        <figure class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>Cleared years of debris off our lot and left it clean. Would call again.</blockquote><cite>Customer Name, sample</cite></figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="area">
+  <section class="why" id="area">
     <div class="wrap area-grid">
       <div>
         <p class="eyebrow">Service area</p>
@@ -468,14 +465,14 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    document.querySelectorAll('.sec-head,.cards,.mats,.why-grid,.jobs,.revs,.towns,.area-card,.q-grid').forEach(g => { g.classList.add('reveal'); [...g.children].forEach((c, i) => c.style.setProperty('--i', i)); io.observe(g); });
+    document.querySelectorAll('.sec-head,.cards,.mats,.why-grid,.steps,.towns,.area-card,.q-grid').forEach(g => { g.classList.add('reveal'); [...g.children].forEach((c, i) => c.style.setProperty('--i', i)); io.observe(g); });
   }
   if (fine && !reduce) {
     const hero = document.getElementById('hero'), st = document.getElementById('stageIn');
     hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       st.style.transform = `rotateY(${(x - .5) * 16}deg) rotateX(${(.5 - y) * 12}deg)`; hero.style.setProperty('--hx', x * 100 + '%'); hero.style.setProperty('--hy', y * 100 + '%'); });
     hero.addEventListener('pointerleave', () => { st.style.transform = ''; hero.style.removeProperty('--hx'); hero.style.removeProperty('--hy'); });
-    document.querySelectorAll('.card,.why-item,.job,.rev,.towns li,.area-card,.contact-list a').forEach(el => { el.classList.add('tilt'); if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    document.querySelectorAll('.card,.why-item,.step,.towns li,.area-card,.contact-list a').forEach(el => { el.classList.add('tilt'); if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
       el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, k = el.matches('.towns li,.contact-list a') ? 6 : 10;
         el.style.transform = `perspective(900px) rotateX(${(.5 - y) * k}deg) rotateY(${(x - .5) * k}deg) translateY(-4px)`; el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%'); el.classList.add('on'); });
       el.addEventListener('pointerleave', () => { el.style.transform = ''; el.classList.remove('on'); }); });
