@@ -219,6 +219,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justif
 }
 @media(max-width:639px){.c2{display:none}.c1{left:0}.chipf{font-size:13px;padding:10px 12px}.stage{height:330px}.plate{inset:10% 2% 12% 2%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal:not(.in)>*{opacity:1}.reveal.in>*{animation:none}.btn,.btn2,.tilt,.stage-in,.helper-btn{transition:none}}
+
+/* phone menu */
+.menu-btn{display:grid;place-items:center;width:46px;height:46px;margin-left:auto;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--k);cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+.menu-btn .x{display:none}.menu-btn[aria-expanded="true"] .x{display:block}.menu-btn[aria-expanded="true"] .bars{display:none}
+.top .menu-btn+.btn{margin-left:8px}
+.top .wrap{position:relative}
+.mnav{position:absolute;left:12px;right:12px;top:calc(100% + 8px);display:grid;gap:4px;padding:10px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);box-shadow:0 24px 50px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top;pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.mnav.open{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.mnav a{display:flex;align-items:center;min-height:50px;padding:0 16px;border-radius:10px;text-decoration:none;color:var(--k);font-weight:700;font-size:17px}
+.mnav a:active,.mnav a:hover{background:var(--sf2)}
+@media(min-width:960px){.menu-btn,.mnav{display:none}}
+@media(max-width:639px){.top .btn{width:46px;padding:0;justify-content:center;gap:0}.top .btn .show-sm{display:none}.top .wrap{gap:12px}}
+/* back to top */
+.to-top{position:fixed;left:16px;bottom:92px;z-index:34;width:50px;height:50px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--k);display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 0 #000,0 12px 24px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.to-top:hover{transform:translateY(-3px)}.to-top:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+.to-top svg{width:22px;height:22px}
+@media(min-width:960px){.to-top{bottom:24px;left:24px}}
+/* form states */
+.qmsg.err{color:#ff8a80}
+.qmsg.ok{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:rgba(80,200,120,.1);border:1px solid rgba(80,200,120,.45);color:var(--k);font-weight:500;animation:okin .45s cubic-bezier(.2,.75,.25,1)}
+.qmsg.ok .ok-ic{flex:none;width:34px;height:34px;border-radius:50%;background:#3ec27a;color:#06200f;display:grid;place-items:center}
+.qmsg.ok .ok-ic svg{width:20px;height:20px}
+.qmsg.ok strong{display:block;font-size:17px;margin-bottom:2px}
+.qmsg.ok a{color:var(--m);font-weight:700}
+@keyframes okin{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){.mnav,.to-top{transition:none}.qmsg.ok{animation:none}}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:12px 16px;border-radius:10px;background:var(--m);color:var(--on);font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
 </style>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="js/lenis.css">
@@ -254,15 +284,19 @@ body{overflow-x:clip}
   </defs>
 </svg>
 
+<a class="skip" href="#top">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="JPG Haul Co. home"><svg aria-hidden="true" style="--b:var(--bg)"><use href="#logo"/></svg>JPG Haul Co.</a>
     <nav class="menu" aria-label="Main">
       <a href="#services">Services</a><a href="#why">Why us</a><a href="#how">How it works</a><a href="#area">Area</a><a href="#quote">Contact</a>
     </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <a class="btn" data-tel href="#quote" aria-label="Call JPG Haul Co."><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="hide-sm">(951) 662-0110</span><span class="show-sm">Call</span></a>
+    <nav class="mnav" id="mnav" aria-label="Menu"><a href="#services">Services</a><a href="#why">Why us</a><a href="#how">How it works</a><a href="#area">Area</a><a href="#quote">Get a quote</a></nav>
   </div>
 </header>
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <main id="top">
   <section class="hero" id="hero">
@@ -425,10 +459,16 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
     const n = f.qn ? f.qn : document.getElementById('qn'), p = document.getElementById('qp');
     let ok = true;
     for (const el of [n, p]) { const bad = !el.value.trim(); el.setAttribute('aria-invalid', bad); if (bad) ok = false; }
-    if (!ok) { msg.textContent = 'Please add your name and phone number.'; (n.value.trim() ? p : n).focus(); return; }
+    if (!ok) { msg.className = 'full qmsg err'; msg.textContent = 'Please add your name and phone number.'; (n.value.trim() ? p : n).focus(); return; }
     const body = `Name: ${n.value.trim()}\nPhone: ${p.value.trim()}\nNeed: ${document.getElementById('qt').value}\nTown: ${document.getElementById('qa').value.trim()}\n\n${document.getElementById('qd').value.trim()}`;
     location.href = `mailto:${BIZ.EMAIL}?subject=${encodeURIComponent('Quote request: ' + document.getElementById('qt').value)}&body=${encodeURIComponent(body)}`;
-    msg.textContent = `Thanks, ${n.value.trim()}! Your email app should open with your request ready to send. If it doesn't, email ${BIZ.EMAIL}.`;
+    msg.className = 'full qmsg ok'; msg.replaceChildren();
+    const ic = document.createElement('span'); ic.className = 'ok-ic'; ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const tx = document.createElement('span'), st = document.createElement('strong');
+    st.textContent = `Thanks, ${n.value.trim()}! Almost done.`;
+    tx.append(st, "Your email app opened with your request filled in. Just tap Send. Didn't open? ");
+    const cl = document.createElement('a'); cl.href = BIZ.PHONE ? 'tel:' + BIZ.PHONE : 'mailto:' + BIZ.EMAIL; cl.textContent = BIZ.PHONE ? 'Call ' + BIZ.PHONE_TXT : 'Email ' + BIZ.EMAIL;
+    tx.append(cl, '.'); msg.append(ic, tx);
   });
 }
 {
@@ -498,6 +538,21 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
         el.style.transform = `perspective(900px) rotateX(${(.5 - y) * k}deg) rotateY(${(x - .5) * k}deg) translateY(-4px)`; el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%'); el.classList.add('on'); });
       el.addEventListener('pointerleave', () => { el.style.transform = ''; el.classList.remove('on'); }); });
   }
+}
+</script>
+<script>
+{
+  /* phone menu */
+  const mb = document.querySelector('.menu-btn'), mn = document.getElementById('mnav');
+  const setOpen = o => { mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); mn.classList.toggle('open', o); };
+  mb.addEventListener('click', () => setOpen(mb.getAttribute('aria-expanded') !== 'true'));
+  mn.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('header.top')) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  /* back to top */
+  const tt = document.getElementById('toTop');
+  const upd = () => tt.classList.toggle('show', scrollY > innerHeight * 0.9);
+  addEventListener('scroll', upd, { passive: true }); upd();
 }
 </script>
 <script>
