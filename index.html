@@ -625,7 +625,9 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
       if (/(^|,\s*)(transform|all)(\s*,|$)/.test(tp)) el.style.transitionProperty = tp.split(',').map(t => t.trim()).filter(t => t !== 'transform' && t !== 'all').join(',') || 'none';
       const small = g.matches('.mats,.towns');
       const flat3d = getComputedStyle(el.parentElement).transformStyle === 'preserve-3d'; // inside a 3D card: no depth, or it slips behind the card
-      const tl = gsap.timeline({ scrollTrigger: { trigger: el, scrub: 1.1, invalidateOnRefresh: true,
+      let done = false; // play once: after a piece has set down, it stays put when you scroll back up
+      const finish = st => { if (done || st.progress < .999) return; done = true; st.kill(); gsap.to(tl, { progress: 1, duration: .5, ease: 'power2.out' }); };
+      const tl = gsap.timeline({ scrollTrigger: { trigger: el, scrub: 1.1, invalidateOnRefresh: true, onUpdate: finish, onRefresh: finish,
         start: () => `top ${100 - colOf(el) * (small ? 3 : 7)}%`, end: () => `top ${(small ? 78 : 64) - colOf(el) * (small ? 3 : 7)}%` } });
       tl.fromTo(el, { opacity: 0 }, { opacity: 1, ease: 'none', duration: .45 }, 0)
         .fromTo(el, flat3d ? { y: 40 } : { y: small ? 40 : 110, z: small ? -60 : -220, rotationX: small ? 30 : 38, transformOrigin: '50% 100%', ...(ownPersp ? { transformPerspective: 1100 } : {}) },
