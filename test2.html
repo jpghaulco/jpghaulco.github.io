@@ -594,11 +594,12 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
     } else if (n.nodeType === 1) wrapWords(n);
   });
   wrapWords(h1);
+  gsap.set('.hero .ctas > *', { transition: 'none' });
   const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
   tl.from('.hero h1 .w>span', { yPercent: 110, rotate: 4, duration: 1, stagger: 0.09 })
     .from('.hero .eyebrow', { y: 16, opacity: 0, duration: .6 }, 0)
     .from('.hero .lead', { y: 24, opacity: 0, duration: .8 }, .35)
-    .from('.hero .ctas > *', { y: 24, opacity: 0, duration: .7, stagger: .1 }, .5)
+    .from('.hero .ctas > *', { y: 24, opacity: 0, duration: .7, stagger: .1, clearProps: 'transform,opacity,transition' }, .5)
     .from('.hero .trust li', { y: 14, opacity: 0, duration: .5, stagger: .07 }, .7)
     .from('#stage .plate', { scale: .82, rotateY: -25, opacity: 0, duration: 1.3, ease: 'expo.out' }, .15)
     .from('#stage .chipf', { y: 30, opacity: 0, duration: .7, stagger: .12 }, .7);
