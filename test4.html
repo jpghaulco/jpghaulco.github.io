@@ -619,11 +619,12 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
       const tp = getComputedStyle(el).transitionProperty;
       if (/(^|,\s*)(transform|all)(\s*,|$)/.test(tp)) el.style.transitionProperty = tp.split(',').map(t => t.trim()).filter(t => t !== 'transform' && t !== 'all').join(',') || 'none';
       const small = g.matches('.mats,.towns');
+      const flat3d = getComputedStyle(el.parentElement).transformStyle === 'preserve-3d'; // inside a 3D card: no depth, or it slips behind the card
       const tl = gsap.timeline({ scrollTrigger: { trigger: el, scrub: 1.1, invalidateOnRefresh: true,
         start: () => `top ${100 - colOf(el) * (small ? 3 : 7)}%`, end: () => `top ${(small ? 78 : 64) - colOf(el) * (small ? 3 : 7)}%` } });
       tl.fromTo(el, { opacity: 0 }, { opacity: 1, ease: 'none', duration: .45 }, 0)
-        .fromTo(el, { y: small ? 40 : 110, z: small ? -60 : -220, rotationX: small ? 30 : 38, transformOrigin: '50% 100%', ...(ownPersp ? { transformPerspective: 1100 } : {}) },
-                    { y: 0, z: 0, rotationX: 0, ease: 'power2.out', duration: 1 }, 0);
+        .fromTo(el, flat3d ? { y: 40 } : { y: small ? 40 : 110, z: small ? -60 : -220, rotationX: small ? 30 : 38, transformOrigin: '50% 100%', ...(ownPersp ? { transformPerspective: 1100 } : {}) },
+                    flat3d ? { y: 0, ease: 'power2.out', duration: 1 } : { y: 0, z: 0, rotationX: 0, ease: 'power2.out', duration: 1 }, 0);
     });
   });
   window.addEventListener('load', () => ScrollTrigger.refresh());
