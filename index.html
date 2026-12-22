@@ -273,20 +273,8 @@ body{overflow-x:clip}
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <style>
-/* phones: no see-through blur and no leftover 3D layers, which can make iPhone Safari flicker */
-@media (hover:none),(max-width:820px){
-  header.top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
-  .chipf{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .cards,.why-grid,.steps,.towns,.contact-list,.mats,.area-grid,.q-grid{perspective:none}
-  .tilt{transform-style:flat}
-  /* flat hero logo: same look, no stacked 3D layers */
-  .stage{perspective:none}.stage-in{transform-style:flat;transition:none}
-  .plate,.plate svg,.chipf{transform:none}.plate svg{filter:none}
-  .hero::after{display:none}.hero h1 .w>span{will-change:auto}
-  html{scroll-behavior:smooth;scroll-padding-top:84px}
-  .reveal.in>*{animation:fadein .5s ease-out backwards;animation-delay:calc(min(var(--i,0),3)*60ms)}
-}
-@keyframes fadein{from{opacity:0}}
+/* phones: solid bars instead of see-through blur, which can flicker in Safari */
+@media (hover:none),(max-width:820px){header.top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.chipf{-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -546,8 +534,7 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
 {
   /* 3D: hero parallax, tilting cards, rise-in sections */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const phone = matchMedia('(hover: none), (max-width: 820px)').matches;
-  if (!reduce && (phone || !window.gsap) && 'IntersectionObserver' in window) {
+  if (!reduce && !window.gsap && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
     document.querySelectorAll('.sec-head,.cards,.mats,.why-grid,.steps,.towns,.area-card,.q-grid').forEach(g => { g.classList.add('reveal'); [...g.children].forEach((c, i) => c.style.setProperty('--i', i)); io.observe(g); });
   }
@@ -588,7 +575,6 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
 /* TEST: GSAP + Lenis motion */
 (() => {
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (matchMedia('(hover: none), (max-width: 820px)').matches) return; // phones: normal scrolling and a light CSS fade only
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('gs');
   // Smooth scroll
@@ -629,7 +615,7 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
     .from('.hero .trust li', { y: 14, opacity: 0, duration: .5, stagger: .07 }, .7)
     .from('#stage .plate', { scale: .82, rotateY: -25, opacity: 0, duration: 1.3, ease: 'expo.out' }, .15)
     .from('#stage .chipf', { y: 30, opacity: 0, duration: .7, stagger: .12 }, .7);
-  // Logo plate drifts and turns as you scroll 
+  // Logo plate drifts and turns as you scroll
   gsap.to('#stage', { yPercent: 18, rotateZ: -4, scale: .94, ease: 'none',
     scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 } });
   // Hazard stripes slide sideways
