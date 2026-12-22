@@ -270,6 +270,15 @@ body{overflow-x:clip}
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
+<style>
+/* phones: no see-through blur and no leftover 3D layers, which can make iPhone Safari flicker */
+@media (hover:none),(max-width:820px){
+  header.top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .chipf{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .cards,.why-grid,.steps,.towns,.contact-list,.mats,.area-grid,.q-grid{perspective:none}
+  .tilt{transform-style:flat}
+}
+</style>
 </head>
 <body>
 
@@ -609,11 +618,12 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
     .from('.hero .trust li', { y: 14, opacity: 0, duration: .5, stagger: .07 }, .7)
     .from('#stage .plate', { scale: .82, rotateY: -25, opacity: 0, duration: 1.3, ease: 'expo.out' }, .15)
     .from('#stage .chipf', { y: 30, opacity: 0, duration: .7, stagger: .12 }, .7);
-  // Logo plate drifts and turns as you scroll
-  gsap.to('#stage', { yPercent: 18, rotateZ: -4, scale: .94, ease: 'none',
+  const phone = matchMedia('(hover: none), (max-width: 820px)').matches;
+  // Logo plate drifts and turns as you scroll (computers only)
+  if (!phone) gsap.to('#stage', { yPercent: 18, rotateZ: -4, scale: .94, ease: 'none',
     scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 } });
   // Hazard stripes slide sideways
-  gsap.to('.stripes', { backgroundPositionX: '+=400px', ease: 'none',
+  if (!phone) gsap.to('.stripes', { backgroundPositionX: '+=400px', ease: 'none',
     scrollTrigger: { trigger: '.stripes', start: 'top bottom', end: 'bottom top', scrub: true } });
   // Sections: each piece tips up from the floor and sets down as you scroll, easing the last bit (scrub smoothing)
   const colOf = el => { let c = 0, p = el.previousElementSibling; while (p) { if (Math.abs(p.offsetTop - el.offsetTop) < 4) c++; p = p.previousElementSibling; } return c; };
@@ -623,10 +633,14 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
     kids.forEach(el => {
       const tp = getComputedStyle(el).transitionProperty;
       if (/(^|,\s*)(transform|all)(\s*,|$)/.test(tp)) el.style.transitionProperty = tp.split(',').map(t => t.trim()).filter(t => t !== 'transform' && t !== 'all').join(',') || 'none';
+      if (phone) { // simple fade and rise, once, then nothing left running
+        gsap.fromTo(el, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: .6, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 94%', once: true } });
+        return;
+      }
       const small = g.matches('.mats,.towns');
       const flat3d = getComputedStyle(el.parentElement).transformStyle === 'preserve-3d'; // inside a 3D card: no depth, or it slips behind the card
       let done = false; // play once: after a piece has set down, it stays put when you scroll back up
-      const finish = st => { if (done || st.progress < .999) return; done = true; st.kill(); gsap.to(tl, { progress: 1, duration: .5, ease: 'power2.out' }); };
+      const finish = st => { if (done || st.progress < .999) return; done = true; st.kill(false, true); gsap.to(tl, { progress: 1, duration: .5, ease: 'power2.out' }); };
       const tl = gsap.timeline({ scrollTrigger: { trigger: el, scrub: 1.1, invalidateOnRefresh: true, onUpdate: finish, onRefresh: finish,
         start: () => `top ${100 - colOf(el) * (small ? 3 : 7)}%`, end: () => `top ${(small ? 78 : 64) - colOf(el) * (small ? 3 : 7)}%` } });
       tl.fromTo(el, { opacity: 0 }, { opacity: 1, ease: 'none', duration: .45 }, 0)
