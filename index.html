@@ -501,6 +501,7 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
     } catch {}
     clearTimeout(timer); btn.removeAttribute('aria-disabled'); btn.textContent = 'Send request';
     if (sent) {
+      f.reset(); sentAt = Date.now(); location.href = 'thanks.html'; /* message below shows if the page is slow to open */
       const ic = document.createElement('span'); ic.className = 'ok-ic'; ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
       st.textContent = `Thanks, ${name}! Your request was sent.`;
       tx.append(st, 'JPG will call or text you back. In a hurry? ', link('tel:' + BIZ.PHONE, 'Call ' + BIZ.PHONE_TXT), '.');
@@ -670,7 +671,7 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
       const small = g.matches('.mats,.towns');
       const flat3d = getComputedStyle(el.parentElement).transformStyle === 'preserve-3d'; // inside a 3D card: no depth, or it slips behind the card
       let done = false; // play once: after a piece has set down, it stays put when you scroll back up
-      const finish = st => { if (done || st.progress < .999) return; done = true; st.kill(false, true); gsap.to(tl, { progress: 1, duration: .5, ease: 'power2.out' }); };
+      const finish = st => { if (done || st.progress < .999) return; done = true; setTimeout(() => { st.kill(false, true); gsap.to(tl, { progress: 1, duration: .5, ease: 'power2.out' }); }); }; // wait a beat: stopping it mid-setup breaks the page after the back button
       const tl = gsap.timeline({ scrollTrigger: { trigger: el, scrub: 1.1, invalidateOnRefresh: true, onUpdate: finish, onRefresh: finish,
         start: () => `top ${100 - colOf(el) * (small ? 3 : 7)}%`, end: () => `top ${(small ? 78 : 64) - colOf(el) * (small ? 3 : 7)}%` } });
       tl.fromTo(el, { opacity: 0 }, { opacity: 1, ease: 'none', duration: .45 }, 0)
