@@ -246,6 +246,9 @@ nav.menu a.active{color:var(--k)}nav.menu a.active::after{transform:scaleX(1)}
 .to-top:hover{transform:translateY(-3px)}.to-top:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
 .to-top svg{width:22px;height:22px}
 @media(min-width:960px){.to-top{bottom:98px;right:30px}}
+@media(min-width:640px) and (max-width:959px){.stage .c1{left:5%}.stage .c2{right:7%}}
+@media(max-width:959px){body:has(#qf :is(input,select,textarea):focus) :is(.helper-btn,.to-top){visibility:hidden}}
+footer a[href^="tel:"]{white-space:nowrap}
 /* form states */
 #qf input,#qf select,#qf textarea{border-color:#777b81}
 #qf [aria-invalid=true]{border-color:#ff8a80}
@@ -483,7 +486,7 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
     const ic = document.createElement('span'); ic.className = 'ok-ic'; ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     const tx = document.createElement('span'), st = document.createElement('strong');
     st.textContent = `Thanks, ${n.value.trim()}! Almost done.`;
-    tx.append(st, "Your email app opened with your request filled in. Just tap Send. Didn't open? ");
+    tx.append(st, "Your email app should open with your request filled in. Just tap Send. Didn't open? ");
     const cl = document.createElement('a'); cl.href = BIZ.PHONE ? 'tel:' + BIZ.PHONE : 'mailto:' + BIZ.EMAIL; cl.textContent = BIZ.PHONE ? 'Call ' + BIZ.PHONE_TXT : 'Email ' + BIZ.EMAIL;
     tx.append(cl, '.'); msg.append(ic, tx);
   });
