@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JPG Haul Co. | Residential &amp; Commercial Hauling</title>
-<meta name="description" content="JPG Haul Co.: residential and commercial hauling for homes, ranches, businesses and job sites. Dirt, gravel, rock and base delivery, concrete and debris haul-off, and ranch and lot cleanup. Owner-operated. Free quotes.">
+<title>JPG Haul Co. | Hauling in Hesperia, CA &amp; the High Desert</title>
+<meta name="description" content="Hauling in Hesperia, Victorville, Apple Valley and the High Desert. Dirt, gravel and rock delivery, debris haul-off and ranch or lot cleanup. Free quotes.">
 <meta name="claude:search" content="Website for JPG Haul Co., a residential and commercial hauling and heavy material company serving homes, ranches and businesses: material delivery, haul-off, debris removal, ranch and lot cleanup. Black and chrome colors, steel plate stencil logo, floating 3D logo card that follows the mouse, tilting cards, a three-step how-it-works section, raised buttons, sections that rise in on scroll, quote form that emails the owner, and a chat helper bubble. A small-business landing page.">
 <link rel="canonical" href="https://jpghaulco.github.io/">
 <meta property="og:url" content="https://jpghaulco.github.io/">
@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/saira-stencil-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="fonts/fonts.css" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"JPG Haul Co.","description":"Residential and commercial hauling and heavy material: material delivery, haul-off, debris removal, ranch and lot cleanup.","telephone":"+1-951-662-0110","email":"Jpghauling@gmail.com","areaServed":["Hesperia, CA","Victorville, CA","Apple Valley, CA","Oak Hills, CA","High Desert, CA","Inland Empire, CA"]}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"JPG Haul Co.","description":"Residential and commercial hauling and heavy material: material delivery, haul-off, debris removal, ranch and lot cleanup.","telephone":"+1-951-662-0110","email":"Jpghauling@gmail.com","url":"https://jpghaulco.github.io/","image":"https://jpghaulco.github.io/og-image.png","address":{"@type":"PostalAddress","addressLocality":"Hesperia","addressRegion":"CA","addressCountry":"US"},"areaServed":["Hesperia, CA","Victorville, CA","Apple Valley, CA","Oak Hills, CA","High Desert, CA","Inland Empire, CA"]}
 </script>
 <style>
 /* VOICE: loud, direct, heavy-duty. IDEA: a hauling outfit's site that feels solid and three-dimensional.
@@ -247,6 +247,12 @@ nav.menu a.active{color:var(--k)}nav.menu a.active::after{transform:scaleX(1)}
 .to-top svg{width:22px;height:22px}
 @media(min-width:960px){.to-top{bottom:98px;right:30px}}
 /* form states */
+#qf input,#qf select,#qf textarea{border-color:#777b81}
+#qf [aria-invalid=true]{border-color:#ff8a80}
+.fe{display:block;color:#ff8a80;font-size:15px;font-weight:600}.fe:not(:empty){margin-top:6px}
+.brand{white-space:nowrap}
+@media(max-width:350px){.brand{font-size:19px;gap:8px}.brand svg{width:56px;height:41px}}
+@media(max-height:720px) and (max-width:959px){.helper-panel{top:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-height:none;z-index:45}.hp-note{display:none}.hp-quick{flex-wrap:nowrap;overflow-x:auto}.hp-quick button{flex:none}}
 .qmsg.err{color:#ff8a80}
 .qmsg.ok{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:rgba(80,200,120,.1);border:1px solid rgba(80,200,120,.45);color:var(--k);font-weight:500;animation:okin .45s cubic-bezier(.2,.75,.25,1)}
 .qmsg.ok .ok-ic{flex:none;width:34px;height:34px;border-radius:50%;background:#3ec27a;color:#06200f;display:grid;place-items:center}
@@ -403,15 +409,15 @@ body{overflow-x:clip}
     <div class="wrap q-grid">
       <div>
         <h2 style="font-size:clamp(40px,5vw,68px)">Get a free quote</h2>
-        <p style="color:var(--mu)">Tell us what you need hauled or delivered. A photo of the job helps us give you a straight answer fast.</p>
+        <p style="color:var(--mu)">Tell us what you need hauled or delivered. A photo of the job helps us give you a straight answer fast. <a href="sms:+19516620110" style="color:var(--k);font-weight:600">Text us a photo</a></p>
         <div class="contact-list">
           <a data-tel href="#quote"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>Call or text</small><span data-phone>Phone number</span></span></a>
           <a href="mailto:Jpghauling@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><small>Email</small>Jpghauling@gmail.com</span></a>
         </div>
       </div>
       <form id="qf" novalidate>
-        <label>Name<input id="qn" name="name" autocomplete="name" required></label>
-        <label>Phone<input id="qp" name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Name<input id="qn" name="name" autocomplete="name" required aria-describedby="qnE"><span class="fe" id="qnE"></span></label>
+        <label>Phone<input id="qp" name="phone" type="tel" autocomplete="tel" required aria-describedby="qpE"><span class="fe" id="qpE"></span></label>
         <label>What do you need?<select id="qt" name="job"><option>Material delivery</option><option>Haul-off</option><option>Debris removal</option><option>Ranch &amp; lot cleanup</option><option>Something else</option></select></label>
         <label>Town<input id="qa" name="town" autocomplete="address-level2"></label>
         <label class="full">Tell us about the job<textarea id="qd" name="details" rows="4" placeholder="What material, how much, and where it goes or comes from."></textarea></label>
@@ -469,8 +475,8 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
     e.preventDefault();
     const n = f.qn ? f.qn : document.getElementById('qn'), p = document.getElementById('qp');
     let ok = true;
-    for (const el of [n, p]) { const bad = !el.value.trim(); el.setAttribute('aria-invalid', bad); if (bad) ok = false; }
-    if (!ok) { msg.className = 'full qmsg err'; msg.textContent = 'Please add your name and phone number.'; (n.value.trim() ? p : n).focus(); return; }
+    for (const el of [n, p]) { const bad = !el.value.trim(); el.setAttribute('aria-invalid', bad); document.getElementById(el.id + 'E').textContent = bad ? (el === n ? 'Please add your name' : 'Please add your phone number') : ''; if (bad) ok = false; }
+    if (!ok) { msg.className = 'full qmsg'; msg.textContent = ''; (n.value.trim() ? p : n).focus(); return; }
     const body = `Name: ${n.value.trim()}\nPhone: ${p.value.trim()}\nNeed: ${document.getElementById('qt').value}\nTown: ${document.getElementById('qa').value.trim()}\n\n${document.getElementById('qd').value.trim()}`;
     location.href = `mailto:${BIZ.EMAIL}?subject=${encodeURIComponent('Quote request: ' + document.getElementById('qt').value)}&body=${encodeURIComponent(body)}`;
     msg.className = 'full qmsg ok'; msg.replaceChildren();
