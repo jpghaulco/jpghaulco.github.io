@@ -256,7 +256,8 @@ footer a[href^="tel:"]{white-space:nowrap}
 .brand{white-space:nowrap}
 @media(max-width:350px){.brand{font-size:19px;gap:8px}.brand svg{width:56px;height:41px}}
 @media(max-height:720px) and (max-width:959px){.helper-panel{top:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-height:none;z-index:45}.hp-note{display:none}.hp-quick{flex-wrap:nowrap;overflow-x:auto}.hp-quick button{flex:none}}
-.qmsg.err{color:#ff8a80}
+.qmsg.no{padding:16px 18px;border-radius:14px;background:rgba(255,138,128,.09);border:1px solid rgba(255,138,128,.5);color:var(--k);font-weight:500}.qmsg.no strong{display:block}.qmsg.no a{color:var(--k);font-weight:700}
+#qf [aria-disabled=true]{opacity:.65;cursor:progress}
 .qmsg.ok{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:rgba(80,200,120,.1);border:1px solid rgba(80,200,120,.45);color:var(--k);font-weight:500;animation:okin .45s cubic-bezier(.2,.75,.25,1)}
 .qmsg.ok .ok-ic{flex:none;width:34px;height:34px;border-radius:50%;background:#3ec27a;color:#06200f;display:grid;place-items:center}
 .qmsg.ok .ok-ic svg{width:20px;height:20px}
@@ -424,7 +425,8 @@ body{overflow-x:clip}
         <label>What do you need?<select id="qt" name="job"><option>Material delivery</option><option>Haul-off</option><option>Debris removal</option><option>Ranch &amp; lot cleanup</option><option>Something else</option></select></label>
         <label>Town<input id="qa" name="town" autocomplete="address-level2"></label>
         <label class="full">Tell us about the job<textarea id="qd" name="details" rows="4" placeholder="What material, how much, and where it goes or comes from."></textarea></label>
-        <div class="full"><button type="submit" class="btn">Send request</button></div>
+        <input id="qh" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <div class="full"><button type="submit" class="btn">Send request</button><p style="margin:14px 0 0;color:var(--mu);font-size:15px">We only use this to answer your request. <a href="privacy.html" style="color:var(--k)">Privacy Policy</a></p></div>
         <p class="full qmsg" id="qmsg" role="status"></p>
       </form>
     </div>
@@ -472,23 +474,43 @@ const BIZ = { PHONE: '+19516620110', PHONE_TXT: '(951) 662-0110', EMAIL: 'Jpghau
   document.querySelectorAll('[data-phone]').forEach(s => { if (has) s.textContent = BIZ.PHONE_TXT; });
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  /* quote form: opens an email to JPG with the details filled in */
+  /* quote form: FormSubmit emails the request to JPG. JPG has to press Activate in the first email. */
+  const FORM_URL = 'https://formsubmit.co/ajax/' + BIZ.EMAIL;
   const f = document.getElementById('qf'), msg = document.getElementById('qmsg');
-  f.addEventListener('submit', e => {
+  let sentAt = 0;
+  f.addEventListener('submit', async e => {
     e.preventDefault();
+    if (Date.now() - sentAt < 4000) return; /* extra taps right after sending */
     const n = f.qn ? f.qn : document.getElementById('qn'), p = document.getElementById('qp');
     let ok = true;
     for (const el of [n, p]) { const bad = !el.value.trim(); el.setAttribute('aria-invalid', bad); document.getElementById(el.id + 'E').textContent = bad ? (el === n ? 'Please add your name' : 'Please add your phone number') : ''; if (bad) ok = false; }
     if (!ok) { msg.className = 'full qmsg'; msg.textContent = ''; (n.value.trim() ? p : n).focus(); return; }
     const body = `Name: ${n.value.trim()}\nPhone: ${p.value.trim()}\nNeed: ${document.getElementById('qt').value}\nTown: ${document.getElementById('qa').value.trim()}\n\n${document.getElementById('qd').value.trim()}`;
-    location.href = `mailto:${BIZ.EMAIL}?subject=${encodeURIComponent('Quote request: ' + document.getElementById('qt').value)}&body=${encodeURIComponent(body)}`;
-    msg.className = 'full qmsg ok'; msg.replaceChildren();
-    const ic = document.createElement('span'); ic.className = 'ok-ic'; ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-    const tx = document.createElement('span'), st = document.createElement('strong');
-    st.textContent = `Thanks, ${n.value.trim()}! Almost done.`;
-    tx.append(st, "Your email app should open with your request filled in. Just tap Send. Didn't open? ");
-    const cl = document.createElement('a'); cl.href = BIZ.PHONE ? 'tel:' + BIZ.PHONE : 'mailto:' + BIZ.EMAIL; cl.textContent = BIZ.PHONE ? 'Call ' + BIZ.PHONE_TXT : 'Email ' + BIZ.EMAIL;
-    tx.append(cl, '.'); msg.append(ic, tx);
+    const job = document.getElementById('qt').value, btn = f.querySelector('button[type=submit]');
+    if (btn.getAttribute('aria-disabled') === 'true') return;
+    btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Sending...'; msg.className = 'full qmsg'; msg.textContent = '';
+    const tx = document.createElement('span'), st = document.createElement('strong'), name = n.value.trim();
+    const link = (href, text) => { const a = document.createElement('a'); a.href = href; a.textContent = text; return a; };
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);
+    let sent = false;
+    try {
+      const r = await fetch(FORM_URL, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: 'New quote request: ' + job, _template: 'table', _honey: document.getElementById('qh').value,
+          Name: name, Phone: p.value.trim(), Need: job, Town: document.getElementById('qa').value.trim() || 'Not given', Details: document.getElementById('qd').value.trim() || 'Not given' }) });
+      const d = await r.json(); sent = r.ok && String(d.success) === 'true';
+    } catch {}
+    clearTimeout(timer); btn.removeAttribute('aria-disabled'); btn.textContent = 'Send request';
+    if (sent) {
+      const ic = document.createElement('span'); ic.className = 'ok-ic'; ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      st.textContent = `Thanks, ${name}! Your request was sent.`;
+      tx.append(st, 'JPG will call or text you back. In a hurry? ', link('tel:' + BIZ.PHONE, 'Call ' + BIZ.PHONE_TXT), '.');
+      msg.className = 'full qmsg ok'; msg.append(ic, tx); f.reset(); sentAt = Date.now(); return;
+    }
+    /* nothing gets lost: the same details go into a text or an email */
+    st.textContent = "That didn't send. Your details are still here.";
+    tx.append(st, 'Send them another way: ', link('sms:' + BIZ.PHONE + '?&body=' + encodeURIComponent('Quote request\n' + body), 'Text it to JPG'), ' or ',
+      link(`mailto:${BIZ.EMAIL}?subject=${encodeURIComponent('Quote request: ' + job)}&body=${encodeURIComponent(body)}`, 'email it'), '.');
+    msg.className = 'full qmsg no'; msg.append(tx);
   });
 }
 {
